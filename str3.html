@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деяния линкора</title>
+    <!-- ПОДКЛЮЧЕНИЕ ВНЕШНЕЙ ТАБЛИЦЫ СТИЛЕЙ (Пункт 4) -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: lightblue;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .home-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .home-link img {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .home-link img:hover {
+            transform: scale(1.1);
+            border-color: #87CEEB;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+        }
+        
+        .content-container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            align-items: flex-start;
+        }
+        
+        .image-container img {
+            width: 500px;
+            border: 2px solid #2c3e50;
+        }
+        
+        .text-container {
+            flex: 1;
+        }
+        
+        .text-container p {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .timeline {
+            margin: 20px 0;
+        }
+        
+        .timeline-item {
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .battle-info {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #2c3e50;
+        }
+        
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        .nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 12px 24px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            background-color: white;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover {
+            background-color: #2c3e50;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-prev {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+        
+        .nav-prev a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 12px 24px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            background-color: white;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-prev a:hover {
+            background-color: #2c3e50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Стили для списков */
+        .list-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            border-left: 4px solid #2c3e50;
+        }
+
+        /* Стили для формы */
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 2px solid #2c3e50;
+        }
+
+        .form-container h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #2c3e50;
+            border-radius: 5px;
+            background-color: white;
+            font-size: 1em;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .radio-group, .checkbox-group {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: rgba(44, 62, 80, 0.1);
+            border-radius: 5px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: inline-block;
+            margin-right: 20px;
+            font-weight: normal;
+        }
+
+        input[type="submit"] {
+            background: #2c3e50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background: #87CEEB;
+            color: #2c3e50;
+            transform: translateY(-2px);
+        }
+
+        .normal-text {
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: left;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ссылка на главную в левом верхнем углу -->
+    <div class="home-link">
+        <a href="glstr.html">
+            <img src="s-l500.jpg" alt="На главную">
+        </a>
+    </div>
+
+    <h1>Выпуск линкора на воду и военные действия</h1>
+    
+    <!-- Пункт 5: Тег <p> со стилем Times New Roman, жирный, 40px -->
+    <p>Боевой путь Бисмарка</p>
+    
+    <div class="content-container">
+        <div class="image-container">
+            <img src="00007872.jpg" alt="Линкор Бисмарк">
+        </div>
+        
+        <div class="text-container">
+            <h2>Спуск на воду и ввод в строй</h2>
+            <div class="normal-text">
+                <p>Линкор "Бисмарк" был спущен на воду 14 февраля 1939 года. Церемония прошла в Гамбурге на верфи Blohm & Voss.</p>
+            </div>
+
+            <!-- Пункт 1: Нумерованный список -->
+            <div class="list-section">
+                <h2>Хронология строительства и ввода в строй:</h2>
+                <ol>
+                    <li>1934-1935 - Разработка проекта</li>
+                    <li>1 июля 1936 - Заложение киля</li>
+                    <li>1936-1939 - Строительство корпуса</li>
+                    <li>14 февраля 1939 - Спуск на воду</li>
+                    <li>1939-1940 - Установка вооружения</li>
+                    <li>24 августа 1940 - Ввод в состав флота</li>
+                    <li>Сентябрь 1940 - Апрель 1941 - Испытания и подготовка</li>
+                </ol>
+            </div>
+
+            <!-- Пункт 1: Маркированный список с квадратными маркерами -->
+            <div class="list-section">
+                <h2>Ключевые особенности операции "Рейнские учения":</h2>
+                <ul style="list-style-type: square;">
+                    <li>Прорыв в Атлантический океан</li>
+                    <li>Нарушение британских торговых путей</li>
+                    <li>Совместные действия с крейсером "Принц Ойген"</li>
+                    <li>Использование норвежских фьордов для укрытия</li>
+                    <li>Обход британской морской блокады</li>
+                    <li>Действия против конвоев союзников</li>
+                </ul>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">18 мая 1941</span> - Выход из Готенхафена
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">24 мая 1941</span> - Бой в Датском проливе
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">27 мая 1941</span> - Потопление
+                </div>
+            </div>
+
+            <h2>Ключевые сражения</h2>
+            
+            <div class="battle-info">
+                <strong>Бой в Датском проливе</strong><br>
+                Потоплен "Худ", поврежден "Принц Уэльский"
+            </div>
+
+            <div class="battle-info">
+                <strong>Финальное сражение</strong><br>
+                Потоплен после 1,5 часов боя, спаслось 115 человек
+            </div>
+
+            <!-- Дополнительный нумерованный список -->
+            <div class="list-section">
+                <h2>Основные этапы последнего боя:</h2>
+                <ol>
+                    <li>08:00 - Обнаружение британской эскадрой</li>
+                    <li>08:47 - Начало артиллерийской дуэли</li>
+                    <li>09:00 - Получение первых попаданий</li>
+                    <li>09:15 - Потеря управления и хода</li>
+                    <li>09:30 - Атака торпедоносцев</li>
+                    <li>10:15 - Крен на борт и затопление</li>
+                    <li>10:39 - Окончательное погружение</li>
+                </ol>
+            </div>
+
+           
+    
+    <!-- Ссылка на предыдущую страницу -->
+    <div class="nav-prev">
+        <a href="2str.html">Перейти к 2 странице</a>
+    </div>
+    
+    <!-- Ссылка на следующую страницу -->
+    <div class="nav">
+        <a href="str4.html">Перейти к 4 странице</a>
+    </div>
+</body>
+</html>

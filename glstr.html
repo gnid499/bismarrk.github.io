@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bismarck (1939)</title>
+    <!-- ПОДКЛЮЧЕНИЕ ВНЕШНЕЙ ТАБЛИЦЫ СТИЛЕЙ (Пункт 4) -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Уникальные стили только для этой страницы */
+        body {
+            background-image: url('D:/399172.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .home-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .home-link img {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #87CEEB;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .home-link img:hover {
+            transform: scale(1.1);
+            border-color: #ffffff;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 100px 20px 50px;
+            color:white;
+        }
+        
+        .content-image {
+            display: block;
+            margin: 30px auto;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .content {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            line-height: 1.8;
+            font-size: 1.2em;
+            color:white;
+        }
+        
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .nav a {
+            color: #87CEEB;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 12px 24px;
+            border: 2px solid #87CEEB;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .nav a:hover {
+            background-color: rgba(135, 206, 235, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Стили для формы */
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 1px solid #87CEEB;
+        }
+
+        form {
+            text-align: left;
+            
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+            color: #87CEEB;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #87CEEB;
+            border-radius: 5px;
+            background-color: rgba(255,255,255,0.9);
+            font-size: 1em;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .radio-group, .checkbox-group {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: rgba(135, 206, 235, 0.1);
+            border-radius: 5px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: inline-block;
+            margin-right: 20px;
+            font-weight: normal;
+        }
+
+        input[type="submit"] {
+            background: #87CEEB;
+            color: black;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Стили для списков */
+        .list-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            border-left: 4px solid #87CEEB;
+            color:white;
+        }
+
+        .normal-text {
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: left;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ссылка на главную в левом верхнем углу -->
+    <div class="home-link">
+        <a href="glstr.html">
+            <img src="s-l500.jpg" alt="На главную">
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Bismarck (1939)</h1>
+            <p class="subtitle">Легенда Kriegsmarine</p>
+        </div>
+
+        <img src="Гифка с Gifius.ru.gif" width="1000" alt="Линкор Бисмарк" class="content-image">
+        
+        <div class="content">
+            <!-- Пункт 5: Тег <p> со стилем Times New Roman, жирный, 40px -->
+            <p>Исторический обзор</p>
+            
+            <div class="normal-text">
+                «Бисмарк» — линкор немецкого военного флота, один из самых известных кораблей Второй мировой войны. Назван в честь первого канцлера Германской империи Отто фон Бисмарка. Во время своего первого и единственного похода в мае 1941 года корабль потопил в Датском проливе британский линейный крейсер «Худ». Начавшаяся после этого охота британского флота за «Бисмарком» спустя трое суток закончилась потоплением флагмана.
+            </div>
+
+            <!-- Пункт 1: Нумерованный список -->
+            <div class="list-section">
+                <h2>Хронология основных событий:</h2>
+                <ol>
+                    <li>Заложен: 1 июля 1936 года</li>
+                    <li>Спуск на воду: 14 февраля 1939 года</li>
+                    <li>Вступление в строй: 24 августа 1940 года</li>
+                    <li>Начало операции "Рейнские учения": 18 мая 1941 года</li>
+                    <li>Бой в Датском проливе: 24 мая 1941 года</li>
+                    <li>Гибель корабля: 27 мая 1941 года</li>
+                </ol>
+            </div>
+
+            
+
+          
+
+            <!-- Дополнительный маркированный список для демонстрации -->
+            <div class="list-section">
+                <h2>Интересные факты:</h2>
+                <ul style="list-style-type: square;">
+                    <li>Был самым большим военным кораблем в мире на момент спуска на воду</li>
+                    <li>Потопление "Худа" стало одним из самых известных морских сражений</li>
+                    <li>Обломки корабля были обнаружены Робертом Баллардом в 1989 году</li>
+                    <li>Корабль получил название в честь "железного канцлера" Германии</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav">
+        <a href="str2.html">Перейти к 2 странице</a>
+    </div>
+</body>
+</html>

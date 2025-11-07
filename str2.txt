@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технические характеристики Бисмарка</title>
+    <!-- ПОДКЛЮЧЕНИЕ ВНЕШНЕЙ ТАБЛИЦЫ СТИЛЕЙ (Пункт 4) -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: lightblue;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .home-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .home-link img {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .home-link img:hover {
+            transform: scale(1.1);
+            border-color: #87CEEB;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .image-container img {
+            width: 500px;
+            border: 2px solid #2c3e50;
+        }
+        
+        .text-container {
+            flex: 1;
+        }
+        
+        .text-container h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .text-container p {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .specs {
+            margin-top: 20px;
+        }
+        
+        .specs h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .specs-table td {
+            padding: 8px;
+            border-bottom: 1px solid #2c3e50;
+        }
+        
+        .specs-table td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+        
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        .nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 12px 24px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover {
+            background-color: #2c3e50;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-prev {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+        
+        .nav-prev a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 12px 24px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-prev a:hover {
+            background-color: #2c3e50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Стили для списков */
+        .list-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            border-left: 4px solid #2c3e50;
+        }
+
+        /* Стили для формы */
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 2px solid #2c3e50;
+        }
+
+        .form-container h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #2c3e50;
+            border-radius: 5px;
+            background-color: white;
+            font-size: 1em;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .radio-group, .checkbox-group {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: rgba(44, 62, 80, 0.1);
+            border-radius: 5px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: inline-block;
+            margin-right: 20px;
+            font-weight: normal;
+        }
+
+        input[type="submit"] {
+            background: #2c3e50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background: #87CEEB;
+            color: #2c3e50;
+            transform: translateY(-2px);
+        }
+
+        .normal-text {
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: left;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="home-link">
+        <a href="glstr.html">
+            <img src="C:\Users\111\Desktop\Новая папка (3)\s-l500.jpg" alt="На главную">
+        </a>
+    </div>
+
+    <h1>Разработка и технические характеристики линкора "Бисмарк"</h1>
+    
+    <!-- Пункт 5: Тег <p> со стилем Times New Roman, жирный, 40px -->
+    <p>Технические особенности</p>
+    
+    <div class="container">
+        <div class="image-container">
+            <img src="C:\Users\111\Desktop\Новая папка (3)\cd09a523e518b9681911add5ad90e71f.jpg" alt="Линкор Бисмарк">
+        </div>
+        
+        <div class="text-container">
+            <h2>История разработки</h2>
+            <div class="normal-text">
+                <p>Линкор "Бисмарк" был разработан в середине 1930-х годов как ответ на французские линкоры типа "Дюнкерк". Проектирование началось в 1934 году под руководством главного конструктора Германа Буркхардта.</p>
+                
+                <p>Строительство корабля велось на верфи Blohm & Voss в Гамбурге. Киль был заложен 1 июля 1936 года, а спуск на воду состоялся 14 февраля 1939 года. На церемонии присутствовал сам канцлер Отто фон Бисмарк, внук знаменитого канцлера.</p>
+                
+                <p>При проектировании особое внимание уделялось мореходным качествам и броневой защите. Корабль создавался для действий в Атлантике и должен был противостоять самым современным британским линкорам.</p>
+            </div>
+
+            <!-- Пункт 1: Нумерованный список -->
+            <div class="list-section">
+                <h2>Этапы строительства:</h2>
+                <ol>
+                    <li>1934-1935 - Разработка проекта</li>
+                    <li>1936 - Закладка киля на верфи Blohm & Voss</li>
+                    <li>1936-1939 - Корпусные работы</li>
+                    <li>1939 - Спуск на воду</li>
+                    <li>1939-1940 - Достройка и установка вооружения</li>
+                    <li>1940 - Ввод в эксплуатацию</li>
+                    <li>1940-1941 - Испытания и боевая подготовка</li>
+                </ol>
+            </div>
+
+            <!-- Пункт 1: Маркированный список с квадратными маркерами -->
+            <div class="list-section">
+                <h2>Особенности конструкции:</h2>
+                <ul style="list-style-type: square;">
+                    <li>Три винта диаметром 4,7 метра каждый</li>
+                    <li>Двойное дно на 83% длины корпуса</li>
+                    <li>22 водонепроницаемых отсека</li>
+                    <li>Броневой пояс толщиной 320 мм</li>
+                    <li>Противоторпедная защита шириной 5,5 метра</li>
+                    <li>4 гидросамолета Arado Ar 196</li>
+                    <li>2 катапульты для запуска самолетов</li>
+                </ul>
+            </div>
+
+            <div class="specs">
+                <h3>Тактико-технические характеристики</h3>
+                <table class="specs-table">
+                    <tr>
+                        <td>Водоизмещение</td>
+                        <td>50 900 тонн (полное)</td>
+                    </tr>
+                    <tr>
+                        <td>Длина</td>
+                        <td>251 метр (наибольшая)</td>
+                    </tr>
+                    <tr>
+                        <td>Ширина</td>
+                        <td>36 метров</td>
+                    </tr>
+                    <tr>
+                        <td>Осадка</td>
+                        <td>10,2 метра</td>
+                    </tr>
+                    <tr>
+                        <td>Скорость</td>
+                        <td>30,1 узел (максимальная)</td>
+                    </tr>
+                    <tr>
+                        <td>Дальность плавания</td>
+                        <td>8 870 морских миль (19 узлов)</td>
+                    </tr>
+                    <tr>
+                        <td>Экипаж</td>
+                        <td>2 200 человек (103 офицера)</td>
+                    </tr>
+                    <tr>
+                        <td>Главный калибр</td>
+                        <td>8 × 380-мм орудий SK C/34</td>
+                    </tr>
+                    <tr>
+                        <td>Вспомогательная артиллерия</td>
+                        <td>12 × 150-мм орудий</td>
+                    </tr>
+                    <tr>
+                        <td>Зенитное вооружение</td>
+                        <td>16 × 105-мм, 16 × 37-мм, 12 × 20-мм</td>
+                    </tr>
+                    <tr>
+                        <td>Бронирование</td>
+                        <td>Главный пояс: 320 мм, Палуба: 50-120 мм</td>
+                    </tr>
+                    <tr>
+                        <td>Силовая установка</td>
+                        <td>3 турбины Blohm & Voss, 12 паровых котлов</td>
+                    </tr>
+                    <tr>
+                        <td>Мощность</td>
+                        <td>150 170 л.с.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Пункт 3: Форма -->
+            <div class="form-container">
+                <h2>Опрос: Технические характеристики</h2>
+                <form action="#" method="POST">
+                    <!-- Текстовое поле -->
+                    <label for="user-name">Ваше имя:</label>
+                    <input type="text" id="user-name" name="user-name" required placeholder="Введите ваше имя">
+                    
+                    <label for="user-profession">Профессия/род занятий:</label>
+                    <input type="text" id="user-profession" name="user-profession" placeholder="Например: студент, историк, инженер">
+                    
+                    <!-- Переключатели -->
+                    <label>Оцените техническое совершенство Бисмарка:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="tech-excellent" name="tech-level" value="excellent">
+                        <label for="tech-excellent">Высшее достижение</label>
+                        
+                        <input type="radio" id="tech-good" name="tech-level" value="good">
+                        <label for="tech-good">Соответствует времени</label>
+                        
+                        <input type="radio" id="tech-average" name="tech-level" value="average">
+                        <label for="tech-average">Средний уровень</label>
+                        
+                        <input type="radio" id="tech-poor" name="tech-level" value="poor">
+                        <label for="tech-poor">Уступал современникам</label>
+                    </div>
+                    
+                    <!-- Раскрывающийся список -->
+                    <label for="interest-area">Какая техническая особенность вас интересует больше всего?</label>
+                    <select id="interest-area" name="interest-area">
+                        <option value="armor">Броневая защита</option>
+                        <option value="artillery">Артиллерийское вооружение</option>
+                        <option value="engine">Силовая установка</option>
+                        <option value="design">Архитектура корабля</option>
+                        <option value="navigation">Навигационное оборудование</option>
+                        <option value="other">Другое</option>
+                    </select>
+                    
+                    <!-- Чекбоксы -->
+                    <label>Какие аспекты конструкции вы считаете наиболее важными?</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="aspect1" name="aspects" value="speed">
+                        <label for="aspect1">Скорость и маневренность</label><br>
+                        
+                        <input type="checkbox" id="aspect2" name="aspects" value="protection">
+                        <label for="aspect2">Броневая защита</label><br>
+                        
+                        <input type="checkbox" id="aspect3" name="aspects" value="weapons">
+                        <label for="aspect3">Мощь вооружения</label><br>
+                        
+                        <input type="checkbox" id="aspect4" name="aspects" value="range">
+                        <label for="aspect4">Дальность плавания</label><br>
+                        
+                        <input type="checkbox" id="aspect5" name="aspects" value="reliability">
+                        <label for="aspect5">Надежность конструкции</label>
+                    </div>
+                    
+                    <input type="submit" value="Отправить ответы">
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ссылка на предыдущую страницу -->
+    <div class="nav-prev">
+        <a href="glstr.html">Перейти к 1 странице</a>
+    </div>
+    
+    <!-- Ссылка на следующую страницу -->
+    <div class="nav">
+        <a href="str3.html">Перейти к 3 странице</a>
+    </div>
+</body>
+</html>
